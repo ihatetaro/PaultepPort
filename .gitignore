@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Large original logo files (the site uses the .png files in images/clients/)
+*.tiff
+*.tif

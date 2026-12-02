@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paultep — Videographer &amp; Video Editor, Colorist</title>
+  <meta name="description" content="Portfolio งานถ่ายและตัดต่อวิดีโอ — Commercial, Real Estate / Lifestyle และ Social Content" />
+  <meta name="theme-color" content="#0B0B0D" />
+
+  <!-- Open Graph (แสดงตอนแชร์ลิงก์) -->
+  <meta property="og:title" content="Paultep — Videographer & Video Editor, Colorist" />
+  <meta property="og:description" content="งานถ่ายและตัดต่อวิดีโอเชิงพาณิชย์ อสังหาริมทรัพย์/ไลฟ์สไตล์ และคอนเทนต์โซเชียล" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#works">ข้ามไปที่ผลงาน</a>
+
+  <!-- ================= Navigation ================= -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="brand" aria-label="กลับไปด้านบน">
+        Paultep<span class="brand__dot" aria-hidden="true"></span>
+      </a>
+      <nav aria-label="เมนูหลัก">
+        <ul class="nav__links">
+          <li><a href="#works">Works</a></li>
+          <li><a href="#contact" class="nav__cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= Hero ================= -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow reveal" id="availability" data-avail data-state="open" role="status">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          <span data-avail-text>Available</span>
+        </p>
+
+        <h1 class="hero__title reveal">
+          <span class="hero__line">
+            <!-- กิมมิค: กรอบ viewfinder + REC + timecode -->
+            <span class="vf">
+              <span class="vf__hud" aria-hidden="true"><span class="vf__rec"><b></b>REC</span><span class="vf__af">AF</span><span class="vf__tc" data-timecode>00:00:00:00</span></span>
+              <span class="vf__text">Videographer</span>
+              <i class="vf__c vf__c--tl" aria-hidden="true"></i><i class="vf__c vf__c--tr" aria-hidden="true"></i><i class="vf__c vf__c--bl" aria-hidden="true"></i><i class="vf__c vf__c--br" aria-hidden="true"></i>
+            </span>
+            <!-- กิมมิค: timeline + playhead -->
+            <span class="tl">
+              Video Editor
+              <span class="tl__track" aria-hidden="true"><s class="c1"></s><s class="c2"></s><s class="c3a"></s><s class="c3b"></s><s class="c4"></s><s class="c5"></s></span>
+              <span class="tl__head" aria-hidden="true"></span>
+            </span>
+          </span>
+          <em class="hero__color">Colorist</em>
+        </h1>
+
+        <p class="hero__lead reveal">
+          ถ่าย ตัดต่อ เกรดสี<br />
+          งานโฆษณา อสังหาริมทรัพย์ ไลฟ์สไตล์ และคอนเทนต์โซเชียลแนวตั้งและแนวนอน
+        </p>
+
+        <div class="hero__actions reveal">
+          <a href="#works" class="btn btn--primary">
+            ดูผลงาน <span class="btn__en">View Works</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <a href="#contact" class="btn btn--ghost">
+            ติดต่องาน <span class="btn__en">Get in Touch</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Selected Works ================= -->
+    <section id="works" class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="section__kicker">Portfolio</p>
+            <h2 class="section__title sw" id="worksTitle">
+              <span class="sw__sel"><em>Works</em>
+                <!-- กิมมิค: กรอบ selection แบบโปรแกรมตัดต่อ + เคอร์เซอร์ลากเลือก -->
+                <i class="sw__box" aria-hidden="true"><s></s><s></s><s></s><s></s></i>
+                <svg class="sw__cursor" viewBox="0 0 16 20" aria-hidden="true"><path d="M1.5 1.5v14l4-3.8 2.8 6.3 2.6-1.2-2.8-6.1h5.4z"/></svg>
+                <b class="sw__tag" aria-hidden="true">Selects</b>
+              </span>
+            </h2>
+          </div>
+
+          <div class="filters" role="group" aria-label="กรองหมวดหมู่ผลงาน" hidden>
+            <!-- ปุ่มสร้างจาก script.js ตามคอลัมน์ category ในชีต -->
+            <div class="filters__scroll" id="filters"></div>
+          </div>
+        </div>
+
+        <!-- การ์ดผลงานถูกสร้างจาก script.js → แก้ไขที่ตัวแปร PROJECTS -->
+        <div id="worksGrid" class="works-wrap"></div>
+        <p id="worksEmpty" class="works__empty" hidden>ยังไม่มีผลงานในหมวดนี้</p>
+      </div>
+    </section>
+
+
+    <!-- ================= Clients (ซ่อนอัตโนมัติถ้ายังไม่มีข้อมูล) ================= -->
+    <section id="clients" class="clients" aria-label="แบรนด์ที่เคยร่วมงานด้วย" hidden>
+      <div class="container">
+        <p class="clients__label">Worked with</p>
+        <ul class="clients__list" id="clientsList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Contact Footer ================= -->
+  <footer id="contact" class="contact">
+    <div class="container">
+      <p class="section__kicker">Contact</p>
+
+      <!-- เฟรมนิ่ง → กด Play: HUD แบบเครื่องเล่นวิดีโอ -->
+      <div class="contact__hud" id="contactHud" aria-hidden="true">
+        <span class="ch__state">❚❚ PAUSED</span>
+        <span class="ch__tc" data-timecode-contact>00:00:00:00</span>
+      </div>
+
+      <h2 class="contact__title" id="contactTitle">
+        <span class="ct__word" style="--n:0">มีโปรเจกต์ในใจ?</span><br />
+        <span class="contact__muted"><span class="ct__word" style="--n:1">Let's</span> <span class="ct__word" style="--n:2">make</span> <span class="ct__word" style="--n:3">it</span> <em class="move ct__word" style="--n:3" data-text="move.">move.</em></span>
+      </h2>
+      <p class="contact__desc">เล่าไอเดีย งบประมาณ และกำหนดส่งคร่าวๆ มาได้เลย ตอบกลับภายใน 24 ชั่วโมง</p>
+
+      <!-- สถานะรับงานจากชีต Settings (อัปเดตพร้อมป้ายบน Hero) -->
+      <p class="eyebrow contact__avail" data-avail data-state="open">
+        <span class="eyebrow__dot" aria-hidden="true"></span>
+        <span data-avail-text>Available</span>
+      </p>
+
+      <!-- ค่าอีเมล / LINE ID ตั้งค่าได้ที่ CONTACT ใน script.js -->
+      <div class="contact__actions">
+        <button class="copy" type="button" data-copy="email">
+          <span class="copy__label">Email</span>
+          <span class="copy__value" data-contact="email">—</span>
+          <svg class="copy__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        </button>
+        <button class="copy" type="button" data-copy="line">
+          <span class="copy__label">LINE ID</span>
+          <span class="copy__value" data-contact="line">—</span>
+          <svg class="copy__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        </button>
+      </div>
+
+      <div class="contact__bottom">
+        <p>© <span id="year"></span> Paultep. All rights reserved.</p>
+        <a href="#top" class="contact__top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= Lightbox Modal ================= -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <!-- ปุ่มปิดอยู่เหนือกรอบวิดีโอ (นอกกรอบ) ไม่ทับ UI ของ YouTube Player -->
+      <div class="modal__bar">
+        <button class="modal__close" type="button" data-close aria-label="ปิดวิดีโอ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal__frame" id="modalFrame"></div>
+      <div class="modal__caption">
+        <h3 class="modal__title" id="modalTitle"></h3>
+        <p class="modal__meta" id="modalMeta"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
