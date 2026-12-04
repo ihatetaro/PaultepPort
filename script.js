@@ -1016,48 +1016,6 @@ if ("IntersectionObserver" in window) {
 })();
 
 /* ---------------------------------------------------------
-   Cursor shadow — เงาจางๆ ตามเมาส์
-   เฉพาะอุปกรณ์ที่มีเมาส์ และไม่เปิดถ้าผู้ใช้ตั้งค่าลดการเคลื่อนไหว
-   --------------------------------------------------------- */
-(() => {
-  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!fine || reduce) return;
-
-  const glow = document.createElement("div");
-  glow.className = "cursor-fx cursor-fx--glow";
-  glow.setAttribute("aria-hidden", "true");
-  document.body.append(glow);
-
-  let tx = 0, ty = 0;              // ตำแหน่งเมาส์จริง
-  let gx = 0, gy = 0;              // ตำแหน่งเงา (ตามเมาส์แบบหน่วงนิดๆ)
-  let raf = 0, shown = false;
-
-  const tick = () => {
-    gx += (tx - gx) * 0.1;  gy += (ty - gy) * 0.1;
-    glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
-    // หยุดวนเมื่อเงาตามทันเมาส์แล้ว (ประหยัดแบต)
-    raf = (Math.abs(tx - gx) + Math.abs(ty - gy) > 0.4) ? requestAnimationFrame(tick) : 0;
-  };
-
-  window.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "touch") return;
-    tx = e.clientX; ty = e.clientY;
-    if (!shown) {                  // ครั้งแรก: วางที่ตำแหน่งเมาส์ทันที ไม่ให้ไถมาจากมุมจอ
-      gx = tx; gy = ty;
-      shown = true;
-      glow.classList.add("is-on");
-    }
-    if (!raf) raf = requestAnimationFrame(tick);
-  }, { passive: true });
-
-  document.documentElement.addEventListener("pointerleave", () => {
-    shown = false;
-    glow.classList.remove("is-on");
-  });
-})();
-
-/* ---------------------------------------------------------
    Selected Works: เลื่อนมาถึง = เคอร์เซอร์ลากกรอบ selection คลุมคำ "Selected"
    เลื่อนออก = รีเซ็ต แล้วเล่นใหม่ตอนกลับมา
    --------------------------------------------------------- */
